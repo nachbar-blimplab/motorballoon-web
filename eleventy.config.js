@@ -21,6 +21,22 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
+  // Updates: src/updates/YYYY-MM-DD-slug.md (see src/updates/README.md).
+  eleventyConfig.ignores.add("src/updates/README.md");
+  eleventyConfig.addCollection("updatesNewestFirst", (api) =>
+    api.getFilteredByTag("updates").sort((a, b) => b.date - a.date));
+  // Front matter dates like 2026-12-15 are UTC midnight; format them in UTC
+  // so they don't shift a day.
+  eleventyConfig.addFilter("readableDate", (d) =>
+    new Date(d).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" }));
+  eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("isoDateTime", (d) => new Date(d).toISOString());
+  eleventyConfig.addFilter("newest", (posts) =>
+    posts.length ? new Date(Math.max(...posts.map((p) => p.date))) : new Date());
+
+  // Curly quotes and dashes in Markdown, like the hand-written pages.
+  eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true }));
+
   // Cache-busting version for the stylesheet: a short hash of its contents, so
   // browsers fetch the new file as soon as it changes (CSS is cached for a day).
   eleventyConfig.addGlobalData("cssVersion", () =>

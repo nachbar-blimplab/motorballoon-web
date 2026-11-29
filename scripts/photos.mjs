@@ -3,6 +3,8 @@
 // Usage: node scripts/photos.mjs [--force] [<old-dir-or-file> ...]
 //   default dirs: the upload folders listed in DEFAULT_DIRS
 //   OLD_SITE overrides the old site root (default ~/code/motorballoon-old)
+//   PHOTOS_SRC overrides the folder of new photos for updates (default ~/code/motorballoon-photos,
+//   outside git; skipped if it doesn't exist)
 //
 // Each image is auto-rotated, resized to fit 1600x1600 (never enlarged) and
 // re-encoded in its own format (JPEG, WebP or PNG) with all metadata stripped
@@ -21,6 +23,8 @@ const OUT = "photos";
 const MAX = 1600;
 // The originals fetched from /wp-content/uploads/ (docs/inventory.md, Attachments).
 const DEFAULT_DIRS = ["uploads/2024/09", "uploads/2016/01"];
+// Originals of photos for updates (src/updates/*.md): never in git, kept here on the VM.
+const NEW = process.env.PHOTOS_SRC || join(homedir(), "code/motorballoon-photos");
 const outPath = (src) => join(OUT, "images", basename(src));
 
 const args = process.argv.slice(2);
@@ -36,7 +40,8 @@ function* walk(p) {
 }
 
 const files = [];
-for (const t of targets.length ? targets : DEFAULT_DIRS) {
+const sources = targets.length ? targets : [...DEFAULT_DIRS, ...(existsSync(NEW) ? [NEW] : [])];
+for (const t of sources) {
   const abs = t.startsWith("/") ? t : join(OLD, t);
   if (!existsSync(abs)) { console.error(`missing: ${t}`); process.exitCode = 1; continue; }
   for (const f of walk(abs)) if (/\.(jpe?g|webp|png)$/i.test(f)) files.push(f);

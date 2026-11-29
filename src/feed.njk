@@ -1,0 +1,24 @@
+---
+permalink: /updates/feed.xml
+eleventyExcludeFromCollections: true
+layout: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.name }} updates</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.url }}/updates/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/updates"/>
+  <id>{{ site.url }}/updates</id>
+  <updated>{{ collections.updatesNewestFirst | newest | isoDateTime }}</updated>
+  <author><name>{{ site.owner }}</name></author>
+  {%- for post in collections.updatesNewestFirst %}
+  <entry>
+    <title>{{ post.data.title }}</title>
+    <link href="{{ site.url }}{{ post.url | clean }}"/>
+    <id>{{ site.url }}{{ post.url | clean }}</id>
+    <updated>{{ post.date | isoDateTime }}</updated>
+    <content type="html">{{ post.content | replace('src="/', 'src="' + site.url + '/') | replace('href="/', 'href="' + site.url + '/') }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

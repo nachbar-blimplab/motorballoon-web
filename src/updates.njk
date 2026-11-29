@@ -1,0 +1,32 @@
+---
+layout: base.njk
+fullWidth: true
+title: Updates
+band: orange
+description: News from the Motor Balloon project, newest first.
+---
+{% include "title-band.njk" %}
+{%- set posts = collections.updatesNewestFirst %}
+{%- if posts.length %}
+<div class="wrap page-body">
+  <ol class="update-list">
+    {%- for post in posts %}
+    <li>
+      {% if post.data.image %}<a class="update-thumb" href="{{ post.url | clean }}" tabindex="-1" aria-hidden="true"><img src="{{ post.data.image }}" alt="" loading="lazy"></a>{% endif %}
+      <div>
+        <h2><a href="{{ post.url | clean }}">{{ post.data.title }}</a></h2>
+        <p class="update-date"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="update-signup">To get updates by email, contact <a href="mailto:{{ site.email }}">{{ site.email }}</a> to be added to the list. Or follow the <a href="/updates/feed.xml">feed</a>.</p>
+</div>
+{%- else %}
+<section class="updates-empty">
+  <div class="wrap">
+    <p>No updates posted yet.</p>
+    <p>Please contact <a href="mailto:{{ site.email }}">{{ site.email }}</a> to be added to the list of folks who receive updates by email.</p>
+  </div>
+</section>
+{%- endif %}

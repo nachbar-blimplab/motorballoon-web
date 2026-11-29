@@ -1,7 +1,10 @@
 ---
 layout: base.njk
+fullWidth: true
 ---
-<article class="prose">
-  <h1>{{ title }}</h1>
-  {{ content | safe }}
-</article>
+{% include "title-band.njk" %}
+<div class="wrap page-body">
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</div>
