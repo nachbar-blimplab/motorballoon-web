@@ -5,7 +5,7 @@ As of 2026-11-29. Update this file whenever accounts, infrastructure, DNS or the
 ## Accounts and places
 - Domain **motorballoon.com**. Registered and hosted at DreamHost (to confirm in the panel).
 - **DNS stays at DreamHost** (Dan, 2026-11-29). Only the website moves to Firebase Hosting; email (`info@motorballoon.com`, MX) and other records are untouched.
-- Google Cloud project **`motorballoon-website`** (created by Dan 2026-11-29). Firebase not yet added. Expected Hosting site ID `motorballoon-website`, https://motorballoon-website.web.app.
+- Google Cloud project **`motorballoon-website`** (created by Dan 2026-11-29). Firebase is added, with Hosting site `motorballoon-website`, https://motorballoon-website.web.app (checked 2026-11-29).
 - GitHub: **nachbar-blimplab/motorballoon-web** (private, created by Dan 2026-11-29).
 - Dev VM: **blimplab-web-dev** (shared with blimplab.com, xlta.org and personalblimp.com). Clone at `~/code/motorballoon-web` (`gh repo clone nachbar-blimplab/motorballoon-web ~/code/motorballoon-web`; the VM has no GitHub SSH key). Source mirror at `~/code/motorballoon-old/` (read-only, never committed).
 - WordPress export `motorballoon.WordPress.2026-11-29.xml` (832 K) is on Dan's Mac. Never commit it. It was used for `docs/inventory.md`; the port works from the live site.
@@ -14,7 +14,7 @@ As of 2026-11-29. Update this file whenever accounts, infrastructure, DNS or the
 - Old site: **live WordPress 7.1.5 at DreamHost**, Avada theme, HTTPS working. It is the reference for how pages render. After the cutover it stays up as **legacy.motorballoon.com** (Dan, 2026-11-29) (`docs/firebase-dns-setup.md` step 3a).
 - Scope (Dan, 2026-11-29): go **static**; future updates are Markdown files in this repo, written by Dan or by Claude. No CMS. Keep the current look (Dan, 2026-11-29).
 - Real content: 4 pages (Home, Updates, About, Contact) and 13 images. Everything else in WordPress is theme demo filler (see `docs/inventory.md`).
-- **Phase 1 done** (2026-11-29) on branch `claude/phase1-skeleton`: Eleventy skeleton, base layout (header with 4-item menu, footer), home page, `404.html`, `robots.txt`, `sitemap.xml`, favicons, `firebase.json` with all redirects (tested in the local Hosting emulator). Waiting for Dan to stage it. Firebase still has to be added to the project (`docs/firebase-dns-setup.md` step 1) before staging works.
+- **Phase 1 done** (2026-11-29) on branch `claude/phase1-skeleton`: Eleventy skeleton, base layout (header with 4-item menu, footer), home page, `404.html`, `robots.txt`, `sitemap.xml`, favicons, `firebase.json` with all redirects (tested in the local Hosting emulator). Waiting for Dan to stage it.
 - Next: Phase 2 (Updates, About, Contact).
 
 ## Open questions for Dan
