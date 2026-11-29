@@ -23,7 +23,8 @@ As of 2026-11-29. Update this file whenever accounts, infrastructure, DNS or the
   - legacy.motorballoon.com added at DreamHost (fully hosted, web directory `/home/nachbar/motorballoon.com`, the existing WordPress folder); `wp-config.php` on the server sets `WP_HOME`/`WP_SITEURL` to `https://legacy.motorballoon.com` (guarded with `!defined`, after DreamHost's `*.dream.website` block). Legacy site and `/wp-admin` checked working.
   - DreamHost: TXT `hosting-site=motorballoon-website` added; motorballoon.com switched to DNS Only (removed `@` and `www` A records after about 6 minutes; email, `mail`, `webmail`, `blog`, `legacy` records kept); A `@ 199.36.158.100` added; CNAME `www motorballoon-website.web.app` added.
   - Firebase: custom domains `motorballoon.com` and `www.motorballoon.com` (redirect to apex) added; both verified with certificates the same afternoon. Final public DNS checked: only `@` (A `199.36.158.100`) and `www` (CNAME `motorballoon-website.web.app.`) changed; MX, SPF, DKIM, `mail`, `webmail`, `legacy` and `blog` unchanged.
-  - To do after go-live: Dan to change the WordPress database password and secret keys (they were pasted into a Claude session on 2026-11-29); Settings > Reading > Discourage search engines on the legacy WordPress; test email to info@motorballoon.com.
+  - To do after go-live: Dan to change the WordPress database password and secret keys (they were pasted into a Claude session on 2026-11-29); Settings > Reading > Discourage search engines on the legacy WordPress.
+  - Test email to info@motorballoon.com after the switch: received (Dan, 2026-11-29).
 - Found: **blog.motorballoon.com** is a live Blogger blog ("Building a Motor Balloon", CNAME `blog` → `ghs.google.com` at DreamHost). Not part of this site; the DNS switch leaves it alone.
 
 ## Decisions (Dan, 2026-11-29)
