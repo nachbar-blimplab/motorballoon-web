@@ -21,6 +21,24 @@ Before changing anything, write down every DNS record DreamHost shows for the do
 for t in A AAAA MX TXT; do curl -s "https://dns.google/resolve?name=motorballoon.com&type=$t"; echo; done
 ```
 
+### Public DNS before the switch (checked by Claude via dns.google, 2026-11-29)
+Nameservers `ns1/ns2/ns3.dreamhost.com` (DNS is at DreamHost, confirmed).
+```
+motorballoon.com              A     69.163.181.86      (DreamHost web hosting: WordPress)
+motorballoon.com              AAAA  (none)
+motorballoon.com              MX    0 mx1.mailchannels.net.
+motorballoon.com              MX    0 mx2.mailchannels.net.
+motorballoon.com              TXT   v=spf1 mx include:netblocks.dreamhost.com include:relay.mailchannels.net -all
+dreamhost._domainkey          TXT   v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxU1XWGiREomKek9GD...
+_dmarc                        (none)
+www                           A     69.163.181.86
+ftp, ssh                      A     69.163.181.86
+mail                          A     64.90.62.162
+webmail                       A     69.163.136.138
+legacy                        (none yet)
+```
+After the switch, MX, the SPF TXT, DKIM, `mail` and `webmail` must be unchanged. Dan's panel list (below) is still needed: the panel shows records public DNS can't list.
+
 ## 3a. Keep the old site as legacy.motorballoon.com
 Do this before step 4, while the old site still works.
 1. DreamHost panel > **Websites** > **Add website** > `legacy.motorballoon.com`, fully hosted, with its web directory set to the **existing** motorballoon.com folder on the server (usually `~/motorballoon.com`), not a new empty one. DreamHost creates the subdomain's DNS records and an HTTPS certificate.
