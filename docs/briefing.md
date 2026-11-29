@@ -17,12 +17,12 @@ As of 2026-11-29. Update this file whenever accounts, infrastructure, DNS or the
 - **Phase 1 done** (2026-11-29) on branch `claude/phase1-skeleton`: Eleventy skeleton, base layout (header with 4-item menu, footer), home page, `404.html`, `robots.txt`, `sitemap.xml`, favicons, `firebase.json` with all redirects (tested in the local Hosting emulator). Waiting for Dan to stage it.
 - Next: Phase 2 (Updates, About, Contact).
 
-## Open questions for Dan
-1. **Body font.** The old theme asks for Source Sans Pro but never loads it, so visitors see Times. The port uses a clean sans-serif. Keep that, or match the serif look?
-2. **Typos on the home page**, ported verbatim: "typpically", "several load of passengers", "A bevel ... help keep", "One of shrouds", "attach to a aluminum blocks", "built around on a retired". Fix them?
-3. **Stale date:** "I hope to start flight testing in the Fall of 2025." Update?
-4. **Footer name:** the old footer says "© Daniel Nachbar"; the port says "Dan Nachbar" (per `CLAUDE.md`).
-5. **Contrast:** orange `#ff9f1d` headings on white are hard to read (about 2:1) and will cost Lighthouse accessibility points in Phase 3. Darken the orange on white backgrounds only?
+## Decisions (Dan, 2026-11-29)
+- Body text in a sans-serif stack (the old theme's Source Sans Pro never loaded, so it showed Times). Headings stay Montserrat.
+- Home page typos fixed ("typpically", "several load of", "help keep", "One of shrouds", "a aluminum blocks", "built around on a").
+- Dropped the stale "I hope to start flight testing in the Fall of 2025." line.
+- Orange on white uses `#b35900` (4.8:1 contrast); the bright `#ff9f1d` stays on dark backgrounds.
+- Footer reads "© Dan Nachbar" (per `CLAUDE.md`; the old footer said Daniel).
 
 ## Workflow
 Build before staging (on the VM, in `~/code/motorballoon-web`): `npm install`, `npm run photos`, `npm run build`. `photos/` is gitignored, so a fresh checkout needs `npm run photos`.

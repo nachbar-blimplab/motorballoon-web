@@ -45,6 +45,6 @@ The `wget` mirror (`~/code/motorballoon-old/motorballoon.com/`, 72 files, 15 MB)
 - `og:image` is the Avada demo `avada-freelance-logo.png` (dropped; `Image-1.jpg` is used instead).
 - The 3 demo posts are also at `/?p=1358` etc. and `/2016/01/27/live-the-design-process/`; author archives `/author/gerry/` and `/author/motorballoon_xlx66l/` exist (all redirected).
 - No tracking or analytics scripts in the pages.
-- **Look** (from the Avada CSS): headings Montserrat 600 (self-hosted from the mirror's Google Fonts copy, OFL); orange `#ff9f1d` headings, charcoal `#262626` bands, hero `#1f2128`; links `#a62424`, hover `#b40121`; subtitles uppercase, letter-spaced. Body font is set to "Source Sans Pro" but the site never loads it, so visitors see Times. The new site uses a sans-serif stack (see briefing, open questions).
+- **Look** (from the Avada CSS): headings Montserrat 600 (self-hosted from the mirror's Google Fonts copy, OFL); orange `#ff9f1d` headings, charcoal `#262626` bands, hero `#1f2128`; links `#a62424`, hover `#b40121`; subtitles uppercase, letter-spaced. Body font is set to "Source Sans Pro" but the site never loads it, so visitors see Times. The new site uses a sans-serif stack (Dan, 2026-11-29), and `#b35900` for orange on white.
 - On desktop, the live hero text ("Dan Nachbar's / Motor Balloon / intro") never becomes visible (Avada animation); it shows on phones. The port shows it at every width.
 - The menu is a hamburger flyout even on desktop; the port shows the 4 items inline.
