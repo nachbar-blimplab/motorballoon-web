@@ -1,0 +1,54 @@
+# Firebase Hosting setup for motorballoon.com (DNS stays at DreamHost)
+
+Dan does every step here himself, one at a time. Claude never deploys or changes DNS or cloud resources. This follows what worked for personalblimp.com on 2026-11-29 (`~/code/personalblimp-web/docs/firebase-dns-setup.md`).
+
+## Known facts (2026-11-29)
+- Domain registered and web-hosted at DreamHost, DNS there too (to confirm in step 3). **DNS stays there.** Email (`info@motorballoon.com`) and other records are not touched.
+- The live site is WordPress with working HTTPS.
+- Google Cloud project `motorballoon-website`, created by Dan. Owner: expected nachbar@blimplab.com (the VM's gcloud and Firebase login).
+
+## 1. Add Firebase to the project
+1. https://console.firebase.google.com > **Create a project** > **Add Firebase to Google Cloud project** > `motorballoon-website`. Skip Google Analytics.
+2. **Build > Hosting > Get started**, click through. Note the site ID (probably `motorballoon-website`, https://motorballoon-website.web.app). Spark (free) plan.
+3. If the project's owner isn't nachbar@blimplab.com, grant it **Firebase Admin** and **Service Usage Consumer**.
+
+## 2. Stage and deploy (after Phase 3)
+From `~/code/motorballoon-web` on the VM: `firebase hosting:channel:deploy staging`, review the Channel URL, merge to `main`, then `firebase deploy --only hosting`. Check https://motorballoon-website.web.app before touching DNS.
+
+## 3. Save DreamHost's current records
+Before changing anything, write down every DNS record DreamHost shows for the domain (DreamHost panel > **Websites > Manage Websites** > the domain > **DNS**), and paste them to Claude for this doc. The panel hides the records DreamHost manages for mail (MX, SPF TXT, `mail`, DKIM), so also check public DNS on the VM (no `dig` there):
+```
+for t in A AAAA MX TXT; do curl -s "https://dns.google/resolve?name=motorballoon.com&type=$t"; echo; done
+```
+
+## 3a. Keep the old site as legacy.motorballoon.com
+Do this before step 4, while the old site still works.
+1. DreamHost panel > **Websites** > **Add website** > `legacy.motorballoon.com`, fully hosted, with its web directory set to the **existing** motorballoon.com folder on the server (usually `~/motorballoon.com`), not a new empty one. DreamHost creates the subdomain's DNS records and an HTTPS certificate.
+2. **WordPress siteurl.** Unlike personalblimp.com's blog, this WordPress works, and its `siteurl` and `home` options are `https://motorballoon.com`. Until they change, https://legacy.motorballoon.com redirects to motorballoon.com. Don't change them in **Settings > General** before the cutover (that breaks the live site). At cutover, add to `wp-config.php` **on the DreamHost server** (never in git), above "That's all, stop editing!":
+   ```
+   define('WP_HOME','https://legacy.motorballoon.com');
+   define('WP_SITEURL','https://legacy.motorballoon.com');
+   ```
+   Then check https://legacy.motorballoon.com and https://legacy.motorballoon.com/wp-admin load. Avada stores absolute `https://motorballoon.com/wp-content/uploads/...` image URLs in page content; after the cutover those go to the new site, which redirects them to `/images/...`, so the legacy pages still show their images.
+3. Keep search engines off the copy: **Settings > Reading > Discourage search engines** in the legacy WordPress, after the cutover.
+4. Check before step 4 that switching motorballoon.com to DNS Only keeps the shared folder (it did for personalblimp.com).
+
+## 4. Free the apex and www records at DreamHost
+While DreamHost web-hosts the domain, it manages the apex and `www` A/AAAA records itself and won't let you replace them. Change the domain's hosting to **DNS Only** (DreamHost panel > **Websites > Manage Websites** > motorballoon.com > the hosting settings). For personalblimp.com this kept the files and the legacy site, and DreamHost removed its `@`, `www`, `ftp` and `ssh` A records at its nameservers within minutes, though the panel's list kept showing them for a while. Check the real state with `dns.google`, not the panel.
+
+Do it only after step 2 (production deployed), and right after adding the TXT record in step 5, so the gap is just DNS propagation. Expect a short window where https://motorballoon.com shows a certificate error until Firebase issues its certificate.
+
+## 5. Connect the domain in Firebase
+1. Firebase console > **Hosting > Add custom domain** > `motorballoon.com` > Continue.
+2. Firebase lists the records, usually `TXT @ hosting-site=motorballoon-website` and `A @ 199.36.158.100`. Firebase's values win over this doc.
+3. Add the **TXT** record in DreamHost's DNS panel as a custom record **before** step 4, then the **A** record right after DNS Only. Remove any remaining DreamHost A or **AAAA** records at the apex (a leftover AAAA blocks verification and certificates). Leave MX and SPF alone.
+4. Back in Firebase, **Verify**. "ACME challenge failed: 404" or "Records not yet detected" right after the switch were just propagation for personalblimp.com. Certificates take minutes to 24 hours.
+
+## 6. www
+Firebase > **Add custom domain** > `www.motorballoon.com` > **Redirect to** `motorballoon.com`. Add the record it asks for at DreamHost (usually `CNAME www motorballoon-website.web.app.`).
+
+## 7. Check
+On the VM: `curl -s 'https://dns.google/resolve?name=motorballoon.com&type=A'`, the same for `AAAA`, `MX`, `TXT` and `www.motorballoon.com`. MX and SPF must match step 3. Send a test email to `info@motorballoon.com`.
+
+## 8. Optional
+Google Search Console: verify by DNS TXT and submit `sitemap.xml`.
