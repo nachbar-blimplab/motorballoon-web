@@ -36,3 +36,15 @@ Categories: Design, Uncategorized. Authors: 3 (Dan; Gerry LeBlanc, probably the 
 ## Other notes
 - The home page's meta description is leftover Avada boilerplate about freelancer websites. Write a real one.
 - The site uses no analytics that need keeping. Drop any tracking scripts the mirror finds.
+
+## Phase 1 mirror check (2026-11-29)
+The `wget` mirror (`~/code/motorballoon-old/motorballoon.com/`, 72 files, 15 MB) matches the list above. Extra findings:
+- **Home page shows 7 images, not 9.** `Image.jpg` is the structural schematic and `Image-1.jpg` the first-inflation photo; `structural_schematic.webp` and `first_inflation.webp` are uploaded but not shown. The 5 "Photos from the Shop" are a carousel: `battery_box_prototype_closed.webp` (closed), `battery_box_prototype_closed_crop.png` (captioned "open position"), `prototype_motor_arm.webp`, `first_shroud.webp`, `block_and_line_geometry.webp`. `battery_box_prototype_open.webp`, `balloons_crop.png`, `top_crop.png` and `shop_crop.png` are only in the demo posts.
+- The mirror held only 10 of the 13 originals; all 13 were fetched with `curl` into `~/code/motorballoon-old/uploads/{2024/09,2016/01}/`. All 13 go through `npm run photos` into `/images/` so the `/wp-content/uploads/` redirect also covers the legacy site's images. Neither JPEG has GPS; WebP/PNG carry no metadata after `sharp`.
+- **No header logo image**: the header is the text "Motor Balloon" (Montserrat). **No favicon**: `/favicon.ico` is a 0-byte file, and `apple-touch-icon.png` is 404. A new SVG balloon favicon was drawn (`src/favicon.svg`).
+- `og:image` is the Avada demo `avada-freelance-logo.png` (dropped; `Image-1.jpg` is used instead).
+- The 3 demo posts are also at `/?p=1358` etc. and `/2016/01/27/live-the-design-process/`; author archives `/author/gerry/` and `/author/motorballoon_xlx66l/` exist (all redirected).
+- No tracking or analytics scripts in the pages.
+- **Look** (from the Avada CSS): headings Montserrat 600 (self-hosted from the mirror's Google Fonts copy, OFL); orange `#ff9f1d` headings, charcoal `#262626` bands, hero `#1f2128`; links `#a62424`, hover `#b40121`; subtitles uppercase, letter-spaced. Body font is set to "Source Sans Pro" but the site never loads it, so visitors see Times. The new site uses a sans-serif stack (see briefing, open questions).
+- On desktop, the live hero text ("Dan Nachbar's / Motor Balloon / intro") never becomes visible (Avada animation); it shows on phones. The port shows it at every width.
+- The menu is a hamburger flyout even on desktop; the port shows the 4 items inline.

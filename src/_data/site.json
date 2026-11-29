@@ -1,0 +1,14 @@
+{
+  "name": "Motor Balloon",
+  "owner": "Dan Nachbar",
+  "url": "https://motorballoon.com",
+  "email": "info@motorballoon.com",
+  "description": "Dan Nachbar is building a hot air balloon with electric motor-driven propellers, so it can stay over its launch field and give more people shorter balloon rides.",
+  "ogImage": "/images/Image-1.jpg",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Updates", "href": "/updates" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "hosting": {
+    "public": "_site",
+    "ignore": [
+      "firebase*.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/home{,/}",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "regex": "^/20\\d\\d(/.*)?$",
+        "destination": "/updates",
+        "type": 301
+      },
+      {
+        "source": "/lets-talk{,/}",
+        "destination": "/contact",
+        "type": 301
+      },
+      {
+        "source": "/fusion_form{,/**}",
+        "destination": "/contact",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-items{,/**}",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio{,/**}",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/slide{,/**}",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/category{,/**}",
+        "destination": "/updates",
+        "type": 301
+      },
+      {
+        "source": "/author{,/**}",
+        "destination": "/updates",
+        "type": 301
+      },
+      {
+        "source": "/tag{,/**}",
+        "destination": "/updates",
+        "type": 301
+      },
+      {
+        "source": "/feed{,/**}",
+        "destination": "/updates",
+        "type": 301
+      },
+      {
+        "source": "/comments{,/**}",
+        "destination": "/updates",
+        "type": 301
+      },
+      {
+        "source": "/wp-content/uploads/:y/:m/:file",
+        "destination": "/images/:file",
+        "type": 301
+      },
+      {
+        "source": "/wp-admin{,/**}",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "**/*.php",
+        "destination": "/",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(jpg|jpeg|JPG|JPEG|png|PNG|gif|GIF|webp|avif)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(pdf|svg|ico|woff2)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(html|xml|txt)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
+      },
+      {
+        "regex": "^[^.]*$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,9 @@
 _site/
 node_modules/
-photos/
+/photos/
+.firebase/
 *.WordPress.*.xml
+*.log
+.DS_Store
+._*
+*~

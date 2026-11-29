@@ -1,0 +1,21 @@
+{
+  "name": "motorballoon-web",
+  "private": true,
+  "type": "module",
+  "description": "motorballoon.com: Dan Nachbar's Motor Balloon",
+  "scripts": {
+    "build": "rm -rf _site && eleventy",
+    "serve": "eleventy --serve",
+    "linkcheck": "python3 -I scripts/linkcheck.py _site",
+    "photos": "node scripts/photos.mjs",
+    "check-gps": "python3 -I scripts/check-gps.py photos _site",
+    "favicons": "node scripts/favicons.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "sharp": "0.35.5"
+  }
+}
