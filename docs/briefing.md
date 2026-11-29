@@ -11,8 +11,8 @@ As of 2026-11-29. Update this file whenever accounts, infrastructure, DNS or the
 - WordPress export `motorballoon.WordPress.2026-11-29.xml` (832 K) is on Dan's Mac. Never commit it. It was used for `docs/inventory.md`; the port works from the live site.
 
 ## Current state
-- Old site: **live WordPress 7.1.5 at DreamHost**, Avada theme, HTTPS working. It is the reference for how pages render. After the cutover it stays up as **legacy.motorballoon.com** (`docs/firebase-dns-setup.md` step 3a).
-- Scope (Dan, 2026-11-29): go **static**; future updates are Markdown files in this repo, written by Dan or by Claude. No CMS.
+- Old site: **live WordPress 7.1.5 at DreamHost**, Avada theme, HTTPS working. It is the reference for how pages render. After the cutover it stays up as **legacy.motorballoon.com** (Dan, 2026-11-29) (`docs/firebase-dns-setup.md` step 3a).
+- Scope (Dan, 2026-11-29): go **static**; future updates are Markdown files in this repo, written by Dan or by Claude. No CMS. Keep the current look (Dan, 2026-11-29).
 - Real content: 4 pages (Home, Updates, About, Contact) and 13 images. Everything else in WordPress is theme demo filler (see `docs/inventory.md`).
 - Next: Phase 1 on the VM (`CLAUDE.md`).
 

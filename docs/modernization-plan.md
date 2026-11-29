@@ -4,7 +4,7 @@ Goal: replace the live WordPress site at DreamHost (see `docs/inventory.md`) wit
 
 ## Principles
 - Static only: no PHP or WordPress at runtime. Future updates are Markdown files in git (Dan, 2026-11-29).
-- Keep the content of the 4 real pages and their images; modernize the look while keeping the site's feel (read the colours, fonts and logo from the live site). Theme demo content is dropped.
+- Keep the content of the 4 real pages and their images; keep the current look (Dan, 2026-11-29): read the colours, fonts, logo and layout from the live site and reproduce them in clean, responsive HTML/CSS. Theme demo content is dropped.
 - Nothing secret or personal goes into git or onto the site (list in `CLAUDE.md`).
 - Old URLs keep working through 301 redirects in `firebase.json`.
 
@@ -51,5 +51,5 @@ Same as personalblimp.com: HTML5 and viewport, responsive, HTTPS-only links, rel
 4. **Go live:** Dan stages, deploys, sets up the legacy site, adds the custom domain and switches the DreamHost DNS records (`docs/firebase-dns-setup.md`).
 
 ## Open questions for Dan
-1. Keep the old site as legacy.motorballoon.com after the cutover? (Assumed yes, as for personalblimp.com.)
-2. Any design changes, or match the current look?
+1. (Answered 2026-11-29: yes, keep the old site as legacy.motorballoon.com.)
+2. (Answered 2026-11-29: keep the current look.)
