@@ -15,8 +15,13 @@
         "type": 301
       },
       {
+        "source": "/updates{,/**}",
+        "destination": "/",
+        "type": 301
+      },
+      {
         "regex": "^/20\\d\\d(/.*)?$",
-        "destination": "/updates",
+        "destination": "/",
         "type": 301
       },
       {
@@ -46,27 +51,27 @@
       },
       {
         "source": "/category{,/**}",
-        "destination": "/updates",
+        "destination": "/",
         "type": 301
       },
       {
         "source": "/author{,/**}",
-        "destination": "/updates",
+        "destination": "/",
         "type": 301
       },
       {
         "source": "/tag{,/**}",
-        "destination": "/updates",
+        "destination": "/",
         "type": 301
       },
       {
         "source": "/feed{,/**}",
-        "destination": "/updates",
+        "destination": "/",
         "type": 301
       },
       {
         "source": "/comments{,/**}",
-        "destination": "/updates",
+        "destination": "/",
         "type": 301
       },
       {

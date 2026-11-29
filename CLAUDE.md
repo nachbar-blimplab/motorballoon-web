@@ -24,7 +24,7 @@ The personalblimp.com migration (`~/code/personalblimp-web`, same VM) is the tem
 
 ## Phase 1: source, skeleton and home page
 1. Mirror the live site into `~/code/motorballoon-old/` (command in `docs/modernization-plan.md`, "Getting the source"). Check the mirror against `docs/inventory.md` and add anything it finds that the inventory misses (header logo, favicon, other uploads).
-2. Set up Eleventy (from personalblimp-web), `.gitignore` (`_site/`, `node_modules/`, `photos/`), `firebase.json`, `.firebaserc`, and a base layout: responsive HTML5, header with the 4-item menu (Home, Updates, About, Contact), footer (© Dan Nachbar, contact email).
+2. Set up Eleventy (from personalblimp-web), `.gitignore` (`_site/`, `node_modules/`, `photos/`), `firebase.json`, `.firebaserc`, and a base layout: responsive HTML5, header with the menu (Home, About, Contact; Updates was dropped by Dan on 2026-11-29), footer (© Dan Nachbar, contact email).
 3. Port the home page by hand into clean HTML/Markdown (not Avada markup), with its photos. Add `404.html`, `robots.txt`, `sitemap.xml`, favicons.
 4. Push to `claude/phase1-skeleton` and give Dan the staging command: `firebase hosting:channel:deploy staging`.
 

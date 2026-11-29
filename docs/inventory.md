@@ -5,7 +5,7 @@ Source: WordPress export `motorballoon.WordPress.2026-11-29.xml` (WXR 1.2, 832 K
 ## What the export holds
 | Type | Count | Decision |
 |---|---:|---|
-| Published pages | 4 | **Port**: Home `/`, Updates `/updates/`, About `/about/`, Contact `/contact/` |
+| Published pages | 4 | **Port**: Home `/`, About `/about/`, Contact `/contact/`. Updates `/updates/` dropped (Dan, 2026-11-29) |
 | Draft pages | 5 | Drop: Privacy Policy (WordPress default text), Test Page (empty), Home (Cloned), Updates (Cloned), Coming Soon Page (Cloned) |
 | Posts | 3 | **Drop: Avada demo lorem ipsum** ("Part Fabrication" 2016-01-27, "Test Ride" and "Envelope Construction" 2024-09-27). Real titles, filler bodies. Not linked from the menu |
 | `avada_portfolio` | 6 | Drop: theme demo (lorem ipsum, "Trusted by global brands") under `/portfolio-items/` |
@@ -20,7 +20,7 @@ Categories: Design, Uncategorized. Authors: 3 (Dan; Gerry LeBlanc, probably the 
 
 ## The four pages
 - **Home** (`/`): "Dan Nachbar's Motor Balloon". Overview (shorter repeated rides, "Leave 'em beggin' for more"), structural schematic, the V1.0 configuration (four 1 m props, ~5 mph), FAQ (personalblimp.com, drone motors at ~1,000 RPM, prop placement), link to the EAA AirVenture 2024 slides (Google Slides, public link), Construction Status (140,000 cu ft envelope, first inflation Sept 2023, flight testing hoped for Fall 2025), "Photos from the Shop". About 3,900 characters of text. Images: `structural_schematic.webp`, `Image.jpg`, `Image-1.jpg`, `first_inflation.webp`, `battery_box_prototype_closed(.webp, _crop.png)`, `block_and_line_geometry.webp`, `first_shroud.webp`, `prototype_motor_arm.webp`. The Phase 1 mirror confirms which are shown.
-- **Updates** (`/updates/`): "No updates posted yet. Please contact info@motorballoon.com to be added to the list of folks who receive updates by email." Becomes a list of Markdown updates. Same text when there are none.
+- **Updates** (`/updates/`): "No updates posted yet. Please contact info@motorballoon.com to be added to the list of folks who receive updates by email." **Dropped** (Dan, 2026-11-29); redirects to `/`.
 - **About** (`/about/`): Dan's bio (Bell Labs, Google, startups; glider/airplane/balloon ratings; Cessna 182Q; the 2007 Personal Blimp, linking www.personalblimp.com, which becomes `https://personalblimp.com`).
 - **Contact** (`/contact/`): Email `info@motorballoon.com`; Instagram `@dannachbar`.
 - `/home/` is a link in the home page body that returns the same page; redirect it to `/`.

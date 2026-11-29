@@ -1,6 +1,0 @@
-{
-  "layout": "update.njk",
-  "tags": "updates",
-  "navSection": "/updates",
-  "permalink": "/updates/{{ page.fileSlug }}.html"
-}

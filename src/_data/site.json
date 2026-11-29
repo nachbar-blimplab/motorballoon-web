@@ -7,7 +7,6 @@
   "ogImage": "/images/Image-1.jpg",
   "nav": [
     { "label": "Home", "href": "/" },
-    { "label": "Updates", "href": "/updates" },
     { "label": "About", "href": "/about" },
     { "label": "Contact", "href": "/contact" }
   ]

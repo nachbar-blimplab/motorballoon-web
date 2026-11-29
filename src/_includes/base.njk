@@ -13,12 +13,11 @@
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription }}">
-  <meta property="og:image" content="{{ site.url }}{{ ogImage or image or site.ogImage }}">
+  <meta property="og:image" content="{{ site.url }}{{ ogImage or site.ogImage }}">
   {% if page.url and not noindex %}<meta property="og:url" content="{{ site.url }}{{ page.url | clean }}">{% endif %}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="alternate" type="application/atom+xml" title="{{ site.name }} updates" href="/updates/feed.xml">
   <meta name="theme-color" content="#1f2128">
   <link rel="preload" href="/assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css?v={{ cssVersion }}">
@@ -31,7 +30,7 @@
       <nav aria-label="Main">
         <ul>
           {%- for item in site.nav %}
-          <li><a href="{{ item.href }}"{% if (navSection or (page.url | clean)) == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          <li><a href="{{ item.href }}"{% if (page.url | clean) == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
           {%- endfor %}
         </ul>
       </nav>
