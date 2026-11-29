@@ -48,7 +48,7 @@ Same as personalblimp.com: HTML5 and viewport, responsive, HTTPS-only links, rel
 ## Phases
 1. **Source, skeleton and home page** (see `CLAUDE.md`).
 2. **Other pages:** About, Contact, redirects, sitemap. (Updates dropped, Dan, 2026-11-29.)
-3. **Polish:** Lighthouse 95+ on every page, external link check, alt text. Done before go-live, so the version that goes live is the polished one.
+3. **Polish:** Lighthouse 95+ on every page, external link check, alt text. Done before go-live, so the version that goes live is the polished one. (Done 2026-11-29; results in `docs/briefing.md`.)
 4. **Go live:** Dan stages, deploys, sets up the legacy site, adds the custom domain and switches the DreamHost DNS records (`docs/firebase-dns-setup.md`).
 
 ## Open questions for Dan

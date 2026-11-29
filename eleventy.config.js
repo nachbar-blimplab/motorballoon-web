@@ -1,10 +1,9 @@
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import sharp from "sharp";
 
 export default function (eleventyConfig) {
   // Static files copied as-is into _site/.
-  eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy("src/assets/fonts");  // site.css is inlined (below)
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   // Small committed graphics (favicons) under src/.
   eleventyConfig.addPassthroughCopy("src/**/*.{ico,png,PNG,gif,GIF,jpg,JPG,jpeg,svg,pdf,PDF,mp4}");
@@ -24,10 +23,15 @@ export default function (eleventyConfig) {
   // Curly quotes and dashes in Markdown, like the hand-written pages.
   eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true }));
 
-  // Cache-busting version for the stylesheet: a short hash of its contents, so
-  // browsers fetch the new file as soon as it changes (CSS is cached for a day).
-  eleventyConfig.addGlobalData("cssVersion", () =>
-    createHash("sha256").update(readFileSync("src/assets/site.css")).digest("hex").slice(0, 10));
+  // The stylesheet is small (about 3.5 KB compressed) and the site has three
+  // pages, so it's inlined into every page's <head>: no render-blocking request.
+  // Comments and extra whitespace are stripped; it's still read fresh on each build.
+  eleventyConfig.addWatchTarget("src/assets/site.css");
+  eleventyConfig.addGlobalData("inlineCss", () =>
+    readFileSync("src/assets/site.css", "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s*\n\s*/g, "\n")
+      .trim());
 
   // Give every local <img> without dimensions its intrinsic width and height,
   // so the browser reserves space and the page doesn't jump as images load

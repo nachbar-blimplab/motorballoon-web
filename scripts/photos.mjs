@@ -5,7 +5,8 @@
 //   OLD_SITE overrides the old site root (default ~/code/motorballoon-old)
 //
 // Each image is auto-rotated, resized to fit 1600x1600 (never enlarged) and
-// re-encoded in its own format (JPEG, WebP or PNG) with all metadata stripped
+// re-encoded in its own format (JPEG, WebP or PNG), plus a WebP copy of each
+// JPEG and PNG, with all metadata stripped
 // (no EXIF, no GPS). WordPress's dated folders are flattened:
 // uploads/2024/09/first_shroud.webp -> photos/images/first_shroud.webp, which
 // Eleventy copies to _site/images/ and firebase.json redirects the old
@@ -22,6 +23,9 @@ const MAX = 1600;
 // The originals fetched from /wp-content/uploads/ (docs/inventory.md, Attachments).
 const DEFAULT_DIRS = ["uploads/2024/09", "uploads/2016/01"];
 const outPath = (src) => join(OUT, "images", basename(src));
+// JPEGs and PNGs also get a WebP copy (Image.jpg -> Image.webp) for the pages to use:
+// smaller, while the original name keeps old /wp-content/uploads/ links working.
+const webpPath = (src) => /\.webp$/i.test(src) ? null : outPath(src).replace(/\.\w+$/, ".webp");
 
 const args = process.argv.slice(2);
 const force = args.includes("--force");
@@ -44,16 +48,17 @@ for (const t of targets.length ? targets : DEFAULT_DIRS) {
 
 const seen = new Map();
 for (const f of files) {
-  const dst = outPath(f);
-  if (seen.has(dst)) { console.error(`name clash: ${f} and ${seen.get(dst)} both map to ${dst}`); process.exit(1); }
-  seen.set(dst, f);
+  for (const dst of [outPath(f), webpPath(f)].filter(Boolean)) {
+    if (seen.has(dst)) { console.error(`name clash: ${f} and ${seen.get(dst)} both map to ${dst}`); process.exit(1); }
+    seen.set(dst, f);
+  }
 }
 
 let done = 0, skipped = 0, failed = 0;
 
 async function one(src) {
-  const dst = outPath(src);
-  if (!force && existsSync(dst)) { skipped++; return; }
+  const dst = outPath(src), wdst = webpPath(src);
+  if (!force && existsSync(dst) && (!wdst || existsSync(wdst))) { skipped++; return; }
   mkdirSync(dirname(dst), { recursive: true });
   try {
     let img = sharp(src, { failOn: "none" })
@@ -62,7 +67,8 @@ async function one(src) {
     if (/\.webp$/i.test(src)) img = img.webp({ quality: 80 });
     else if (/\.png$/i.test(src)) img = img.png({ compressionLevel: 9, effort: 10 });
     else img = img.jpeg({ quality: 80, mozjpeg: true });
-    await img.toFile(dst);  // sharp writes no metadata unless asked to
+    await img.clone().toFile(dst);  // sharp writes no metadata unless asked to
+    if (wdst) await img.clone().webp({ quality: 80 }).toFile(wdst);
     done++;
   } catch (e) {
     failed++;

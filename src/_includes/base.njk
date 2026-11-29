@@ -20,7 +20,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1f2128">
   <link rel="preload" href="/assets/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v={{ cssVersion }}">
+  <style>
+{{ inlineCss | safe }}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

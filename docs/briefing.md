@@ -17,7 +17,8 @@ As of 2026-11-29. Update this file whenever accounts, infrastructure, DNS or the
 - **Phase 1 done** (2026-11-29) on branch `claude/phase1-skeleton`: Eleventy skeleton, base layout (header with 4-item menu, footer), home page, `404.html`, `robots.txt`, `sitemap.xml`, favicons, `firebase.json` with all redirects (tested in the local Hosting emulator).
 - Phase 1 staged 2026-11-29 (https://motorballoon-website--staging-ge52fd99.web.app, expires 2026-12-06). Not merged: the plan is to go live after Phase 3.
 - **Phase 2 done** (2026-11-29) on branch `claude/phase2-pages` (built on `claude/phase1-skeleton`, so it holds both): About and Contact, sitemap entries; trailing-slash and old-URL redirects tested in the emulator. Inner pages have the old site's coloured title band: About charcoal, Contact red `#b40121`. Contact details are white on red (the old orange on red was 1.9:1). Instagram handle is now a link. An Updates page with a Markdown collection and feed was built, then dropped at Dan's request (2026-11-29); it's in the branch history (commit `eced001`) if wanted later.
-- Next: Phase 3 (Lighthouse 95+ on every page, external link check).
+- **Phase 3 done** (2026-11-29) on branch `claude/phase3-polish` (holds Phases 1–3). Lighthouse 12.8, run on the VM against the Hosting emulator: every page 96–100 on mobile and 100 on desktop for performance, 100 for accessibility, best practices and SEO (the 404 page's SEO is 63 only because it's deliberately `noindex`). On the staging channel, SEO shows 66–69: Firebase adds `x-robots-tag: noindex` to preview channels; production doesn't. Mobile performance on this 2-vCPU VM varies by a few points between runs (Chrome's own work under 4× CPU throttling, not page code). Changes: CSS inlined into each page, WebP copies of the JPEGs/PNG used on the home page, one-year caching for fonts. External links checked: personalblimp.com, the AirVenture slides (public, no sign-in), Creative Commons all 200; Instagram blocks automated checks (Dan to click it). No horizontal scrolling from 320 px up. Alt text on every image.
+- Next: Phase 4, go live (`docs/firebase-dns-setup.md`), one step at a time with Dan.
 
 ## Decisions (Dan, 2026-11-29)
 - Body text in a sans-serif stack (the old theme's Source Sans Pro never loaded, so it showed Times). Headings stay Montserrat.
@@ -25,6 +26,11 @@ As of 2026-11-29. Update this file whenever accounts, infrastructure, DNS or the
 - Dropped the stale "I hope to start flight testing in the Fall of 2025." line.
 - Orange on white uses `#b35900` (4.8:1 contrast); the bright `#ff9f1d` stays on dark backgrounds.
 - No Updates page: dropped from the menu and the site; its URLs redirect home.
+
+## Notes for later changes
+- `src/assets/site.css` is inlined into every page at build time; edit it as normal.
+- Fonts are cached for a year under a fixed name. If `montserrat-latin-variable.woff2` is ever replaced, give the new file a new name (and update `site.css` and the preload in `base.njk`).
+- Pages use `/images/<name>.webp`; `npm run photos` makes a WebP copy of every JPEG and PNG. The original names stay for old links.
 - Footer reads "© Dan Nachbar" (per `CLAUDE.md`; the old footer said Daniel).
 
 ## Workflow
