@@ -37,7 +37,37 @@ mail                          A     64.90.62.162
 webmail                       A     69.163.136.138
 legacy                        (none yet)
 ```
-After the switch, MX, the SPF TXT, DKIM, `mail` and `webmail` must be unchanged. Dan's panel list (below) is still needed: the panel shows records public DNS can't list.
+After the switch, MX, the SPF TXT, DKIM, `mail` and `webmail` must be unchanged.
+
+### DreamHost panel records (pasted by Dan, 2026-11-29)
+Custom records (Dan's; leave alone):
+```
+bfluvswei2hi          CNAME  gv-rjef7n3amyl2ey.dv.googlehosted.com   (Google domain verification)
+blog                  CNAME  ghs.google.com                          (Blogger: blog.motorballoon.com, "Building a Motor Balloon", live)
+```
+DreamHost-managed records:
+```
+@                     A      69.163.181.86        <- website: becomes Firebase at the switch
+www                   A      69.163.181.86        <- website: becomes Firebase (CNAME) at the switch
+ftp                   A      69.163.181.86        (DreamHost removed these for personalblimp.com at DNS Only)
+ssh                   A      69.163.181.86
+mail                  A      64.90.62.162         mail: keep
+mailboxes             A      69.163.136.97        mail: keep
+www.mailboxes         A      69.163.136.97        mail: keep
+webmail               A      69.163.136.138       mail: keep
+www.webmail           A      69.163.136.138       mail: keep
+mysql                 A      64.90.32.28
+@                     MX     0 mx1.mailchannels.net.   mail: keep
+@                     MX     0 mx2.mailchannels.net.   mail: keep
+mail                  MX     0 mx1.mailchannels.net.   mail: keep
+mail                  MX     0 mx2.mailchannels.net.   mail: keep
+autoconfig            CNAME  autoconfig.dreamhost.com  mail client setup: keep
+_autodiscover._tcp    SRV    5 0 443 autoconfig.dreamhost.com   mail client setup: keep
+@                     TXT    v=spf1 mx include:netblocks.dreamhost.com include:relay.mailchannels.net -all   keep
+dreamhost._domainkey  TXT    v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxU1XWGiREomKek9GDEXL3vglAclzQDiWx5liR5pG4/gtOb/zMp2yh69WwjpSNhmZLmK4KX1KdG2ek6vhGWeF6bfJXATUKAed/aWwSsGtB11nWlI+NpDa7uhQ7sdW6Iy0MkSuzLFEl3RKT4aNkYy2tOMppKIT3mX1cckC+uAYzrDrbylBU8zckjWNkd3KMAaQitfl72FdozuRtV+4SBWPkscETggMTrDIWa3BxXcqAqOgYuqBmlKLL/mSfXWYQHdzyxVM/qJR89SJ8EDqwAyo/kw4Mr5HQCTq4PFlzwyS2d9Wj8czQqWRRxR2kR5YaByBP5jrPyje+GI/rIVNQdKJ7wIDAQAB   keep
+@                     NS     ns1/ns2/ns3.dreamhost.com.
+```
+Only `@` and `www` should change. After DNS Only, check that every "keep" record above is still served (`dns.google`).
 
 ## 3a. Keep the old site as legacy.motorballoon.com
 Do this before step 4, while the old site still works.
