@@ -2,6 +2,9 @@
 
 Dan does every step here himself, one at a time. Claude never deploys or changes DNS or cloud resources. This follows what worked for personalblimp.com on 2026-11-29 (`~/code/personalblimp-web/docs/firebase-dns-setup.md`).
 
+## Status: done (2026-11-29)
+motorballoon.com and www.motorballoon.com are on Firebase Hosting; legacy.motorballoon.com serves the old WordPress. DreamHost now has, besides its mail records: TXT `@ hosting-site=motorballoon-website`, A `@ 199.36.158.100`, CNAME `www motorballoon-website.web.app.`. Steps below are kept as the record of what was done (step 8, Search Console, is still optional).
+
 ## Known facts (2026-11-29)
 - Domain registered and web-hosted at DreamHost, DNS there too (to confirm in step 3). **DNS stays there.** Email (`info@motorballoon.com`) and other records are not touched.
 - The live site is WordPress with working HTTPS.
